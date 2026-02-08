@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="sl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FizioAktiv | Fizioterapija Ljubljana</title>
+    <meta name="description" content="FizioAktiv – strokovna fizioterapija v Ljubljani. Personaliziran pristop, certificirani strokovnjaki, brez čakalnih vrst.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        accent: '#3b82f6',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .glass {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -12px rgba(30, 64, 175, 0.18);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 40%, #dbeafe 100%);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #172554 0%, #1e40af 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px -4px rgba(30, 64, 175, 0.45);
+        }
+        .body-btn {
+            transition: all 0.25s ease;
+        }
+        .body-btn.active-btn {
+            background: #1e40af !important;
+            color: #fff !important;
+            border-color: #1e40af !important;
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px -4px rgba(30, 64, 175, 0.35);
+        }
+        .body-btn:hover {
+            background: #1e40af;
+            color: #fff;
+            border-color: #1e40af;
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px -4px rgba(30, 64, 175, 0.25);
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: fadeUp 0.7s ease forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-dot {
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 antialiased bg-white" x-data="{ mobileOpen: false }">
+
+    <!-- ════════════════════════════════════════════════════════════════
+         NAVIGATION
+    ════════════════════════════════════════════════════════════════ -->
+    <nav class="glass fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 flex-shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-primary-800 flex items-center justify-center">
+                        <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-primary-900 tracking-tight">Fizio<span class="text-accent">Aktiv</span></span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#storitve" class="text-sm font-medium text-gray-600 hover:text-primary-800 transition-colors">Storitve</a>
+                    <a href="#o-nas" class="text-sm font-medium text-gray-600 hover:text-primary-800 transition-colors">O nas</a>
+                    <a href="#vprasanja" class="text-sm font-medium text-gray-600 hover:text-primary-800 transition-colors">FAQ</a>
+                    <a href="#kontakt" class="text-sm font-medium text-gray-600 hover:text-primary-800 transition-colors">Kontakt</a>
+                    <a href="#kontakt" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        Rezerviraj termin
+                    </a>
+                </div>
+
+                <!-- Mobile Burger -->
+                <button @click="mobileOpen = !mobileOpen" class="md:hidden p-2 rounded-lg hover:bg-blue-50 transition-colors" aria-label="Meni">
+                    <i x-show="!mobileOpen" data-lucide="menu" class="w-6 h-6 text-primary-900"></i>
+                    <i x-show="mobileOpen" x-cloak data-lucide="x" class="w-6 h-6 text-primary-900"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileOpen" x-cloak x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+             class="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-lg">
+            <div class="px-5 py-6 space-y-4">
+                <a @click="mobileOpen = false" href="#storitve" class="block text-base font-medium text-gray-700 hover:text-primary-800 py-1">Storitve</a>
+                <a @click="mobileOpen = false" href="#o-nas" class="block text-base font-medium text-gray-700 hover:text-primary-800 py-1">O nas</a>
+                <a @click="mobileOpen = false" href="#vprasanja" class="block text-base font-medium text-gray-700 hover:text-primary-800 py-1">Pogosta vprašanja</a>
+                <a @click="mobileOpen = false" href="#kontakt" class="block text-base font-medium text-gray-700 hover:text-primary-800 py-1">Kontakt</a>
+                <a @click="mobileOpen = false" href="#kontakt" class="btn-primary flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white shadow-lg mt-2">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    Rezerviraj termin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         HERO SECTION
+    ════════════════════════════════════════════════════════════════ -->
+    <section class="hero-gradient pt-28 lg:pt-36 pb-16 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blue-200 text-primary-800 text-xs font-semibold mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 pulse-dot"></span>
+                        Sprejemamo nove paciente
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary-950 leading-[1.1] tracking-tight">
+                        Povrnite se v gibanje
+                        <span class="text-accent">brez bolečin.</span>
+                    </h1>
+                    <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-xl">
+                        Individualno prilagojeni programi fizioterapije v srcu Ljubljane. Naši certificirani strokovnjaki vam pomagajo do hitrejšega okrevanja – brez dolgih čakalnih vrst.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <a href="#storitve" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-white shadow-lg">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Naše storitve
+                        </a>
+                        <a href="#kontakt" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-primary-800 bg-white border-2 border-blue-200 hover:border-blue-400 shadow-sm transition-all hover:shadow-md">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            Brezplačen posvet
+                        </a>
+                    </div>
+                    <!-- Mini Trust -->
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-200 border-2 border-white flex items-center justify-center text-xs font-bold text-primary-800">MK</div>
+                            <div class="w-10 h-10 rounded-full bg-blue-300 border-2 border-white flex items-center justify-center text-xs font-bold text-primary-900">AŽ</div>
+                            <div class="w-10 h-10 rounded-full bg-blue-400 border-2 border-white flex items-center justify-center text-xs font-bold text-white">TN</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-0.5 text-amber-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-0.5">Odlične ocene naših pacientov</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="fade-up relative" style="animation-delay: 0.2s;">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-100 via-blue-50 to-slate-100 aspect-[4/5] lg:aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Fizioterapevt med obravnavo pacienta" class="absolute inset-0 w-full h-full object-cover">
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-white/50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-primary-800 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-primary-900">Certificirana ekipa</p>
+                                    <p class="text-xs text-gray-500">Licencirani fizioterapevti z mednarodno prakso</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative blobs -->
+                    <div class="absolute -top-8 -right-8 w-40 h-40 bg-blue-400/15 rounded-full blur-3xl -z-10"></div>
+                    <div class="absolute -bottom-8 -left-8 w-56 h-56 bg-blue-200/40 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TRUST BAR
+    ════════════════════════════════════════════════════════════════ -->
+    <section class="bg-white py-12 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                <div class="flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                        <i data-lucide="award" class="w-7 h-7 text-primary-800"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-primary-900">15+</p>
+                        <p class="text-sm text-gray-500 font-medium">Let izkušenj</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                        <i data-lucide="users" class="w-7 h-7 text-primary-800"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-primary-900">5000+</p>
+                        <p class="text-sm text-gray-500 font-medium">Zadovoljnih strank</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                        <i data-lucide="badge-check" class="w-7 h-7 text-primary-800"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-primary-900">100%</p>
+                        <p class="text-sm text-gray-500 font-medium">Certificirani strokovnjaki</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center text-center gap-3">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center">
+                        <i data-lucide="clock" class="w-7 h-7 text-primary-800"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-primary-900">0</p>
+                        <p class="text-sm text-gray-500 font-medium">Čakalnih vrst</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         THE HOOK – Interactive Body Part Selector
+    ════════════════════════════════════════════════════════════════ -->
+    <section class="py-20 lg:py-28 bg-slate-50" x-data="{
+        selected: null,
+        parts: {
+            vrat: {
+                label: 'Vrat',
+                icon: 'move-vertical',
+                question: 'Kako pomagamo pri bolečinah v vratu?',
+                answer: 'Bolečine v vratu so pogosto posledica dolgotrajnega sedenja, slabe drže ali stresa. Z manualnimi tehnikami, mobilizacijo vratnih vretenc in individualno prilagojenimi terapevtskimi vajami razbremenimo napete mišice, izboljšamo gibljivost vratne hrbtenice ter preprečimo ponovne težave. Program vključuje tudi ergonomsko svetovanje za vaše delovno okolje.'
+            },
+            hrbet: {
+                label: 'Hrbet',
+                icon: 'spine',
+                question: 'Kako pomagamo pri bolečinah v hrbtu?',
+                answer: 'Hrbtne bolečine so najpogostejši razlog za obisk fizioterapevta. Naš celovit pristop vključuje natančno diagnostiko, globoko tkivno masažo, mobilizacijo hrbtenice in individualno prilagojene vaje za stabilizacijo trupa. Cilj je dolgoročna razbremenitev bolečin in preprečevanje ponovnih epizod – ne le začasno lajšanje simptomov.'
+            },
+            ramo: {
+                label: 'Rama',
+                icon: 'hand',
+                question: 'Kako pomagamo pri bolečinah v rami?',
+                answer: 'Bolečine in omejena gibljivost v rami lahko močno vplivajo na vsakdanje življenje. Uporabimo kombinacijo manualnih tehnik, ultrazvočne terapije in postopnih krepilnih vaj za obnovitev polne funkcije ramenskega sklepa. Posebno pozornost namenjamo tudi zmrzli rami (adhesivnemu kapsulitisu) in rotatornemu manšetnemu sindromu.'
+            },
+            koleno: {
+                label: 'Koleno',
+                icon: 'accessibility',
+                question: 'Kako pomagamo pri bolečinah v kolenu?',
+                answer: 'Kolenski sklep je izpostavljen velikim obremenitvam pri vsakodnevnih aktivnostih in športu. Z analizo gibanja, ciljnimi vajami za krepitev okoliških mišic (kvadriceps, hamstringi) in sodobnimi fizioterapevtskimi metodami pomagamo zmanjšati bolečino, izboljšati stabilnost kolena ter pospešiti okrevanje po poškodbah meniskusa ali križnih vezi.'
+            },
+            glezanj: {
+                label: 'Gležanj',
+                icon: 'footprints',
+                question: 'Kako pomagamo pri bolečinah v gležnju?',
+                answer: 'Po poškodbah ali kroničnih težavah z gležnjem vam pomagamo z rehabilitacijskim programom, ki vključuje ravnotežne vaje, proprioceptivno vadbo in manualne tehnike za obnovitev stabilnosti. Naš cilj je popolna funkcionalna obnova, ki prepreči ponovne zvine in vam omogoči varen povratek v šport ali vsakodnevne aktivnosti.'
+            }
+        }
+    }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-primary-800 text-xs font-semibold mb-4">
+                    <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                    Interaktivna diagnostika
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-950 tracking-tight">
+                    Kje čutite <span class="text-accent">bolečino?</span>
+                </h2>
+                <p class="mt-4 text-gray-600">
+                    Izberite predel telesa in odkrijte, kako vam lahko pomagamo s ciljno usmerjeno terapijo.
+                </p>
+            </div>
+
+            <!-- Body Part Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
+                <template x-for="(part, key) in parts" :key="key">
+                    <button @click="selected = (selected === key ? null : key); $nextTick(() => { lucide.createIcons() })"
+                            :class="selected === key ? 'active-btn' : ''"
+                            class="body-btn flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl font-semibold text-sm border-2 border-blue-100 bg-white text-primary-900 cursor-pointer">
+                        <span x-text="part.label"></span>
+                    </button>
+                </template>
+            </div>
+
+            <!-- Result Box -->
+            <div x-show="selected" x-cloak
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-4"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-blue-100">
+                <div class="flex flex-col sm:flex-row items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="stethoscope" class="w-6 h-6 text-primary-700"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-bold text-primary-950" x-text="selected ? parts[selected].question : ''"></h3>
+                        <p class="mt-3 text-gray-600 leading-relaxed text-sm sm:text-base" x-text="selected ? parts[selected].answer : ''"></p>
+                        <a href="#kontakt" class="inline-flex items-center gap-2 mt-5 text-sm font-bold text-accent hover:text-primary-700 transition-colors">
+                            Naročite se na pregled
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prompt if nothing selected -->
+            <div x-show="!selected" class="max-w-3xl mx-auto text-center py-12">
+                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-primary-700"></i>
+                </div>
+                <p class="text-gray-500 font-medium">Kliknite na predel telesa zgoraj za več informacij</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SERVICES
+    ════════════════════════════════════════════════════════════════ -->
+    <section id="storitve" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-primary-800 text-xs font-semibold mb-4">
+                    <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+                    Naše storitve
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-950 tracking-tight">
+                    Strokovna oskrba za <span class="text-accent">vaše telo</span>
+                </h2>
+                <p class="mt-4 text-gray-600">Izberite storitev, ki najbolje ustreza vašim potrebam. Vsak program je individualno prilagojen vašemu stanju in ciljem.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover bg-white rounded-3xl p-8 border border-gray-100 shadow-sm group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-primary-800 flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="hand" class="w-7 h-7 text-primary-700 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-950 mb-3">Manualna terapija</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">Specializirane ročne tehnike za mobilizacijo sklepov, sproščanje miofascialnih adhezij in odpravljanje funkcionalnih blokad gibanja. Vključuje mehkotkivne tehnike, mobilizacijo sklepov in nevrodinamične postopke za celovito obravnavo bolečinskih stanj.</p>
+                    <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                        <span class="text-sm text-gray-400">od <span class="text-primary-900 font-bold text-lg">45€</span></span>
+                        <a href="#kontakt" class="inline-flex items-center gap-1 text-sm font-bold text-accent hover:text-primary-700 transition-colors">
+                            Rezervacija
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 – Featured -->
+                <div class="card-hover bg-primary-800 rounded-3xl p-8 shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold">Najpopularnejše</div>
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
+                        <i data-lucide="dumbbell" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Športna rehabilitacija</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed mb-6">Celovit program za vrnitev v šport po poškodbi. Vključuje funkcionalno testiranje, progresivno vadbo in preventivne strategije. Sodelujemo s športniki vseh ravni – od rekreativcev do profesionalnih tekmovalcev.</p>
+                    <div class="flex items-center justify-between pt-5 border-t border-white/10">
+                        <span class="text-sm text-blue-300">od <span class="text-white font-bold text-lg">60€</span></span>
+                        <a href="#kontakt" class="inline-flex items-center gap-1 text-sm font-bold text-blue-200 hover:text-white transition-colors">
+                            Rezervacija
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-hover bg-white rounded-3xl p-8 border border-gray-100 shadow-sm group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-primary-800 flex items-center justify-center mb-6 transition-colors duration-300">
+                        <i data-lucide="person-standing" class="w-7 h-7 text-primary-700 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-950 mb-3">Kinezioterapija</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">Terapija z gibanjem za izboljšanje moči, koordinacije in vzdržljivosti. Idealna za kronična bolečinska stanja, post-operativno rehabilitacijo ter preventivno krepitev telesa. Program prilagodimo vašemu tempu napredka.</p>
+                    <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                        <span class="text-sm text-gray-400">od <span class="text-primary-900 font-bold text-lg">50€</span></span>
+                        <a href="#kontakt" class="inline-flex items-center gap-1 text-sm font-bold text-accent hover:text-primary-700 transition-colors">
+                            Rezervacija
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         ABOUT US
+    ════════════════════════════════════════════════════════════════ -->
+    <section id="o-nas" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-100 to-slate-100 aspect-square">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" alt="Dr. Ana Novak, vodja klinike FizioAktiv" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Floating Stats Card -->
+                    <div class="absolute -bottom-6 right-2 sm:right-6 bg-white rounded-2xl p-5 shadow-xl border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-6 h-6 text-primary-700"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-extrabold text-primary-900">15+ let</p>
+                                <p class="text-xs text-gray-500">Klinične prakse</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-32 h-32 bg-blue-300/20 rounded-full blur-3xl -z-10"></div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-primary-800 text-xs font-semibold mb-4">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        O nas
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-950 tracking-tight mb-6">
+                        Vaše zdravje je naša <span class="text-accent">poslanstvo</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Sem <strong class="text-gray-800">dr. Ana Novak, mag. fizioterapije</strong>, ustanoviteljica klinike FizioAktiv. Z več kot 15-letnimi izkušnjami v rehabilitacijski medicini in športni fizioterapiji vodim ekipo štirih predanih strokovnjakov v naši kliniki v centru Ljubljane.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Naš pristop temelji na sodobnih, z dokazi podprtih metodah. Vsak pacient dobi individualiziran program zdravljenja, ki ga spremljamo in prilagajamo na vsaki obravnavi. Verjamemo, da je gibanje najboljše zdravilo.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Redno se izobražujemo na mednarodnih kongresih in delavnicah, da vam lahko ponudimo najnovejše pristope v fizioterapiji. Naša klinika je opremljena s sodobno opremo za diagnostiko in terapijo.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                        <div class="flex items-center gap-2.5 text-sm text-gray-700">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-600 flex-shrink-0"></i>
+                            Individualen pristop
+                        </div>
+                        <div class="flex items-center gap-2.5 text-sm text-gray-700">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-600 flex-shrink-0"></i>
+                            Z dokazi podprte metode
+                        </div>
+                        <div class="flex items-center gap-2.5 text-sm text-gray-700">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-600 flex-shrink-0"></i>
+                            Sodobna diagnostična oprema
+                        </div>
+                        <div class="flex items-center gap-2.5 text-sm text-gray-700">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-600 flex-shrink-0"></i>
+                            Stalna mednarodna edukacija
+                        </div>
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="flex items-center gap-4 pt-6 border-t border-blue-100">
+                        <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-primary-800 font-bold text-lg">AN</div>
+                        <div>
+                            <p class="font-bold text-primary-900">dr. Ana Novak</p>
+                            <p class="text-sm text-gray-500">Mag. fizioterapije, vodja klinike</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         FAQ SECTION
+    ════════════════════════════════════════════════════════════════ -->
+    <section id="vprasanja" class="py-20 lg:py-28 bg-white" x-data="{ openFaq: null }">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-primary-800 text-xs font-semibold mb-4">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    Pogosta vprašanja
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-950 tracking-tight">
+                    Imate <span class="text-accent">vprašanje?</span>
+                </h2>
+                <p class="mt-4 text-gray-600">Tukaj najdete odgovore na najpogostejša vprašanja naših pacientov.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="rounded-2xl border border-gray-100 bg-slate-50/50 overflow-hidden">
+                    <button @click="openFaq = openFaq === 1 ? null : 1" class="w-full flex items-center justify-between p-5 sm:p-6 text-left group gap-4">
+                        <span class="font-semibold text-primary-950 group-hover:text-accent transition-colors">Koliko časa traja ena obravnava?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" :class="openFaq === 1 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="openFaq === 1" x-cloak x-collapse>
+                        <div class="px-5 sm:px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+                            Posamezna terapevtska obravnava traja od <strong>45 do 60 minut</strong>, odvisno od vrste terapije in kompleksnosti vašega stanja. Prva obravnava je daljša – do 75 minut – saj vključuje podroben funkcionalni pregled, anamnezo in postavitev individualiziranega terapevtskega načrta. Vse nadaljnje obravnave so osredotočene na aktivno terapijo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="rounded-2xl border border-gray-100 bg-slate-50/50 overflow-hidden">
+                    <button @click="openFaq = openFaq === 2 ? null : 2" class="w-full flex items-center justify-between p-5 sm:p-6 text-left group gap-4">
+                        <span class="font-semibold text-primary-950 group-hover:text-accent transition-colors">Ali potrebujem napotnico zdravnika?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" :class="openFaq === 2 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="openFaq === 2" x-cloak x-collapse>
+                        <div class="px-5 sm:px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+                            Za samoplačniške storitve napotnica <strong>ni potrebna</strong> – naročite se lahko neposredno prek naše spletne strani, po telefonu ali e-pošti. Če imate napotnico osebnega zdravnika ali specialista, jo z veseljem sprejmemo. V primeru napotnice je obravnava lahko delno ali v celoti krita s strani zdravstvenega zavarovanja.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="rounded-2xl border border-gray-100 bg-slate-50/50 overflow-hidden">
+                    <button @click="openFaq = openFaq === 3 ? null : 3" class="w-full flex items-center justify-between p-5 sm:p-6 text-left group gap-4">
+                        <span class="font-semibold text-primary-950 group-hover:text-accent transition-colors">Koliko obravnav potrebujem za izboljšanje?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" :class="openFaq === 3 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="openFaq === 3" x-cloak x-collapse>
+                        <div class="px-5 sm:px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+                            Število obravnav je odvisno od narave in resnosti vaše težave. Pri akutnih stanjih (npr. zvin, akutna bolečina v hrbtu) so pogosto zadostne <strong>3–5 obravnav</strong>. Kronične težave ali post-operativna rehabilitacija zahtevajo daljši program, običajno <strong>8–12 obravnav</strong>. Na prvi obravnavi vam pripravimo okvirni načrt zdravljenja z jasnimi cilji in pričakovanim časovnim okvirom.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="rounded-2xl border border-gray-100 bg-slate-50/50 overflow-hidden">
+                    <button @click="openFaq = openFaq === 4 ? null : 4" class="w-full flex items-center justify-between p-5 sm:p-6 text-left group gap-4">
+                        <span class="font-semibold text-primary-950 group-hover:text-accent transition-colors">Kakšni so načini plačila in ali sodelujete z zavarovalnicami?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300 flex-shrink-0" :class="openFaq === 4 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="openFaq === 4" x-cloak x-collapse>
+                        <div class="px-5 sm:px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+                            Sprejemamo <strong>gotovino, plačilne kartice (Visa, Mastercard) in bančna nakazila</strong>. Prav tako sodelujemo z zavarovalnicami Vzajemna, Generali in Triglav za dopolnilno zdravstveno zavarovanje. Pred prvim obiskom vam priporočamo, da preverite pogoje pri vaši zavarovalnici. Za podrobnosti o cenah in paketih nas kontaktirajte – z veseljem vam pripravimo ponudbo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         CTA BANNER
+    ════════════════════════════════════════════════════════════════ -->
+    <section class="py-16 lg:py-20 bg-primary-800 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-600/20 via-transparent to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                Pripravljeni na prvi korak?
+            </h2>
+            <p class="text-blue-200 text-lg mb-8 max-w-2xl mx-auto">
+                Rezervirajte brezplačen uvodni posvet in skupaj bomo našli najboljšo pot do vašega okrevanja.
+            </p>
+            <a href="#kontakt" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-sm font-bold bg-white text-primary-800 hover:bg-blue-50 shadow-xl transition-all hover:shadow-2xl hover:-translate-y-0.5">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                Rezervirajte brezplačen posvet
+            </a>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         CONTACT & FOOTER
+    ════════════════════════════════════════════════════════════════ -->
+    <section id="kontakt" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-primary-800 text-xs font-semibold mb-4">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    Kontakt
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-950 tracking-tight">
+                    Stopite v stik <span class="text-accent">z nami</span>
+                </h2>
+                <p class="mt-4 text-gray-600">Izpolnite obrazec ali nas pokličite – odgovorimo v roku 24 ur.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100">
+                    <h3 class="text-lg font-bold text-primary-950 mb-6">Pošljite povpraševanje</h3>
+                    <form class="space-y-5" onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent = '✓ Sporočilo poslano!'; this.querySelector('.submit-btn').disabled = true; this.querySelector('.submit-btn').classList.add('opacity-70');">
+                        <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Ime in priimek</label>
+                                <input type="text" required placeholder="Janez Novak" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50/50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Telefon</label>
+                                <input type="tel" required placeholder="+386 40 123 456" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50/50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">E-pošta</label>
+                            <input type="email" required placeholder="janez@primer.si" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50/50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Vrsta težave</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50/50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-gray-600">
+                                <option value="">Izberite...</option>
+                                <option>Bolečine v hrbtu</option>
+                                <option>Bolečine v vratu</option>
+                                <option>Bolečine v rami</option>
+                                <option>Bolečine v kolenu</option>
+                                <option>Športna poškodba</option>
+                                <option>Post-operativna rehabilitacija</option>
+                                <option>Drugo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Sporočilo</label>
+                            <textarea rows="4" required placeholder="Opišite vaše težave, kdaj so se začele in kakšna je vaša želja glede termina..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-slate-50/50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn btn-primary w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white shadow-lg">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Pošljite sporočilo
+                        </button>
+                        <p class="text-xs text-gray-400 text-center">S pošiljanjem se strinjate z našo politiko zasebnosti.</p>
+                    </form>
+                </div>
+
+                <!-- Map & Info -->
+                <div class="space-y-6">
+                    <!-- Map Embed -->
+                    <div class="rounded-3xl overflow-hidden shadow-lg aspect-video bg-slate-200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2768.8!2d14.505!3d46.0569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDAzJzI0LjgiTiAxNMKwMzAnMTguMCJF!5e0!3m2!1ssl!2ssi!4v1700000000000" width="100%" height="100%" style="border:0; min-height:220px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokacija klinike FizioAktiv"></iframe>
+                    </div>
+
+                    <!-- Contact Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-primary-700"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-primary-900">Naslov</p>
+                                <p class="text-sm text-gray-500 mt-0.5">Slovenska cesta 42<br>1000 Ljubljana</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-primary-700"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-primary-900">Telefon</p>
+                                <p class="text-sm text-gray-500 mt-0.5">+386 1 234 56 78</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-primary-700"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-primary-900">E-pošta</p>
+                                <p class="text-sm text-gray-500 mt-0.5">info@fizioaktiv.si</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-primary-700"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-primary-900">Delovni čas</p>
+                                <p class="text-sm text-gray-500 mt-0.5">Pon–Pet: 7:00–20:00<br>Sob: 8:00–14:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════════════════════ -->
+    <footer class="bg-primary-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="#" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">Fizio<span class="text-blue-400">Aktiv</span></span>
+                    </a>
+                    <p class="text-sm text-blue-200/70 leading-relaxed max-w-xs">
+                        Strokovna fizioterapija v srcu Ljubljane. Vaš zaupanja vreden partner na poti do gibanja brez bolečin.
+                    </p>
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-3 mt-6">
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4 text-blue-300"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4 text-blue-300"></i>
+                        </a>
+                        <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-blue-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-blue-400 mb-4">Navigacija</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#storitve" class="text-sm text-blue-200/70 hover:text-white transition-colors">Storitve</a></li>
+                        <li><a href="#o-nas" class="text-sm text-blue-200/70 hover:text-white transition-colors">O nas</a></li>
+                        <li><a href="#vprasanja" class="text-sm text-blue-200/70 hover:text-white transition-colors">Pogosta vprašanja</a></li>
+                        <li><a href="#kontakt" class="text-sm text-blue-200/70 hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-blue-400 mb-4">Storitve</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#storitve" class="text-sm text-blue-200/70 hover:text-white transition-colors">Manualna terapija</a></li>
+                        <li><a href="#storitve" class="text-sm text-blue-200/70 hover:text-white transition-colors">Športna rehabilitacija</a></li>
+                        <li><a href="#storitve" class="text-sm text-blue-200/70 hover:text-white transition-colors">Kinezioterapija</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-blue-400 mb-4">Novice</h4>
+                    <p class="text-sm text-blue-200/70 mb-4">Prijavite se za koristne nasvete o zdravju in gibanju.</p>
+                    <form class="flex gap-2" onsubmit="event.preventDefault(); this.querySelector('button').textContent = '✓'; this.querySelector('input').value = '';">
+                        <input type="email" required placeholder="Vaš e-naslov" class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-blue-300/50 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-accent hover:bg-blue-400 text-sm font-semibold text-white transition-colors flex-shrink-0">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-blue-300/50">&copy; 2026 FizioAktiv. Vse pravice pridržane.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-xs text-blue-300/50 hover:text-white transition-colors">Politika zasebnosti</a>
+                    <a href="#" class="text-xs text-blue-300/50 hover:text-white transition-colors">Pogoji uporabe</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+        document.addEventListener('alpine:initialized', () => {
+            const observer = new MutationObserver(() => {
+                lucide.createIcons();
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        });
+    </script>
+
+</body>
+</html>
